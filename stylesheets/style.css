@@ -649,3 +649,98 @@ footer {
 .post-rules li { padding-left: 0; }
 .post-links { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-top: 2rem; font-size: .8rem; }
 .post-links-top { margin: 1.25rem 0 0; }
+
+/* ===== CV CHOOSER PAGE ===== */
+@keyframes cvFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.cv-page {
+    display: flex;
+    align-items: center;
+}
+
+.cv-chooser {
+    padding: 5rem 0;
+    animation: cvFadeIn 0.45s ease-out both;
+}
+
+.cv-chooser h1 {
+    font-size: 2.25rem;
+    margin-bottom: 0.4rem;
+}
+
+.cv-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+    margin-top: 2.25rem;
+}
+
+.cv-option {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    padding: 1.75rem 1.5rem;
+    border: 1px solid var(--color-text);
+    background: transparent;
+    color: var(--color-text);
+    text-decoration: none;
+    transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.cv-option:hover {
+    background: var(--color-text);
+    color: var(--color-bg);
+    opacity: 1;
+    transform: translateY(-2px);
+}
+
+.cv-option-title {
+    font-family: var(--font-serif);
+    font-size: 1.45rem;
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.cv-option-desc {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    opacity: 0.72;
+    line-height: 1.5;
+}
+
+.cv-option-action {
+    font-family: var(--font-mono);
+    font-size: 0.775rem;
+    margin-top: 0.75rem;
+    letter-spacing: 0.02em;
+}
+
+@media (max-width: 560px) {
+    .cv-chooser {
+        padding: 3rem 0;
+    }
+    .cv-options {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cv-chooser {
+        animation: none;
+    }
+    .cv-option {
+        transition: none;
+    }
+    .cv-option:hover {
+        transform: none;
+    }
+}
