@@ -690,10 +690,45 @@ footer {
     gap: 0.55rem;
     padding: 1.75rem 1.5rem;
     border: 1px solid var(--color-text);
-    background: transparent;
+    background: var(--color-bg);
     color: var(--color-text);
     text-decoration: none;
     transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.cv-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    background: rgba(30, 45, 30, 0.55);
+    backdrop-filter: blur(3px);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+
+.cv-modal[hidden] {
+    display: none;
+}
+
+.cv-modal.is-open {
+    opacity: 1;
+}
+
+.cv-modal-panel {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+    width: min(640px, 100%);
+    transform: translateY(10px);
+    transition: transform 0.25s ease;
+}
+
+.cv-modal.is-open .cv-modal-panel {
+    transform: translateY(0);
 }
 
 .cv-option:hover {
@@ -728,7 +763,8 @@ footer {
     .cv-chooser {
         padding: 3rem 0;
     }
-    .cv-options {
+    .cv-options,
+    .cv-modal-panel {
         grid-template-columns: 1fr;
     }
 }
@@ -737,7 +773,9 @@ footer {
     .cv-chooser {
         animation: none;
     }
-    .cv-option {
+    .cv-option,
+    .cv-modal,
+    .cv-modal-panel {
         transition: none;
     }
     .cv-option:hover {

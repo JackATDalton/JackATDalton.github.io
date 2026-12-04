@@ -2,7 +2,7 @@
     <div class="nav-inner">
       <ul class="nav-left">
         <li><a href="/">home</a></li>
-        <li><a href="/cv.html">cv</a></li>
+        <li><a href="/cv.html" data-cv-trigger>cv</a></li>
         <li><a href="/writing.html">writing</a></li>
         <li><a href="/scientific-projects.html">science</a></li>
         <li><a href="/policy-and-progress.html">policy</a></li>
@@ -17,3 +17,17 @@
       </ul>
     </div>
   </nav>
+  <div class="cv-modal" id="cv-modal" role="dialog" aria-modal="true" aria-label="Choose CV version" hidden>
+    <div class="cv-modal-panel">
+      <a class="cv-option" href="/assets/Jack_Dalton26.12_academic_CV.pdf" target="_blank" rel="noopener">
+        <span class="cv-option-title">Academic</span>
+        <span class="cv-option-desc">Research, publications, grants &amp; teaching</span>
+        <span class="cv-option-action">Open PDF →</span>
+      </a>
+      <a class="cv-option" href="/assets/Jack_Dalton26.12_CV.pdf" target="_blank" rel="noopener">
+        <span class="cv-option-title">Professional</span>
+        <span class="cv-option-desc">Industry, policy, leadership &amp; experience</span>
+        <span class="cv-option-action">Open PDF →</span>
+      </a>
+    </div>
+  </div>
