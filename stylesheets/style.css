@@ -92,8 +92,7 @@ nav {
 }
 
 .nav-inner {
-    max-width: var(--column-width);
-    margin: 0 auto;
+    width: 100%;
     padding: 0 var(--column-pad);
     height: 100%;
     display: flex;
@@ -108,6 +107,12 @@ nav {
     align-items: center;
     gap: 0;
     height: 100%;
+}
+
+.nav-right {
+    width: calc((100% - min(100%, max(66.67%, var(--column-width)))) / 2);
+    min-width: fit-content;
+    justify-content: space-between;
 }
 
 .nav-left li,
@@ -136,8 +141,17 @@ nav {
     opacity: 0.5;
 }
 
+.nav-left li:first-child a,
+.nav-right li:first-child a {
+    padding-left: 0;
+}
+
+.nav-right li:last-child a {
+    padding-right: 0;
+}
+
 .icon {
-    height: 16px !important;
+    height: 22px !important;
     width: auto;
 }
 
@@ -148,7 +162,15 @@ main {
 }
 
 .column {
-    max-width: var(--column-width);
+    width: max(66.67%, var(--column-width));
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 0 var(--column-pad);
+}
+
+.full-width-section {
+    width: max(66.67%, var(--column-width));
+    max-width: 100%;
     margin: 0 auto;
     padding: 0 var(--column-pad);
 }
@@ -159,13 +181,13 @@ main {
     align-items: center;
     gap: 1rem;
     font-family: var(--font-mono);
-    font-size: 0.775rem;
-    font-weight: 400;
-    color: var(--color-label);
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: var(--color-text);
     text-transform: lowercase;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.03em;
     margin-bottom: 1.75rem;
-    line-height: 1;
+    line-height: 1.2;
 }
 
 .section-label::after {
@@ -239,7 +261,7 @@ main {
 
 /* ===== INDEX SECTIONS ===== */
 .index-section {
-    padding: 2.5rem 0;
+    padding: 3rem 0;
 }
 
 /* ===== CARD GRID ===== */
@@ -474,6 +496,7 @@ a.project-link + a.project-link {
 
 /* ===== FOOTER ===== */
 footer {
+    width: 100%;
     background: var(--color-bg);
     padding: 2.5rem 0;
     border-top: 1px solid var(--color-nav-border);
@@ -481,8 +504,7 @@ footer {
 }
 
 .footer-content {
-    max-width: var(--column-width);
-    margin: 0 auto;
+    width: 100%;
     padding: 0 var(--column-pad);
 }
 
@@ -540,6 +562,15 @@ footer {
         padding: 0.5rem 0;
     }
 
+    .nav-right {
+        width: auto;
+        justify-content: flex-start;
+    }
+
+    .icon {
+        height: 18px !important;
+    }
+
     .nav-left li a,
     .nav-right li a {
         height: auto;
@@ -572,7 +603,18 @@ footer {
 .project-carousel-controls button { width: 44px; height: 44px; border: 1px solid var(--color-divider); color: var(--color-text); background: transparent; font: inherit; cursor: pointer; }
 .project-carousel-controls button:disabled { opacity: .35; cursor: default; }
 .project-carousel-track { display: grid; grid-auto-flow: column; grid-auto-columns: 100%; gap: 1.25rem; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; list-style: none; padding: 0 0 .75rem; margin: 0; }
+.card-carousel-track { grid-auto-columns: calc((100% - 2.5rem) / 3); }
+.card-carousel-track > .work-card { min-width: 0; scroll-snap-align: start; }
+.card-carousel-track .card-img-placeholder { height: 190px; }
 .featured-project { min-width: 0; scroll-snap-align: start; border: 1px solid var(--color-divider); }
+@media (min-width: 900px) {
+  .featured-project { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: center; }
+  .featured-project-cover { height: 100%; }
+  .featured-project-cover img { height: 100%; object-fit: cover; }
+}
+@media (max-width: 960px) {
+  .card-carousel-track { grid-auto-columns: calc((100% - 1.25rem) / 2); }
+}
 .featured-project-cover, .science-tool-cover { display: block; background: #edf0ec; }
 .featured-project-cover:hover, .science-tool-cover:hover { opacity: 1; }
 .featured-project-cover img, .science-tool-cover img { display: block; width: 100%; height: auto; }
@@ -585,6 +627,7 @@ footer {
 .project-carousel-track:focus-visible, .featured-projects a:focus-visible, .project-carousel-controls button:focus-visible, .science-tool a:focus-visible { outline: 2px solid var(--color-link); outline-offset: 4px; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 @media (max-width: 560px) {
+  .card-carousel-track { grid-auto-columns: 100%; }
   .featured-project-body { padding: 1.1rem; }
   .featured-project-body h3 { font-size: 1.2rem; }
 }
